@@ -15,7 +15,10 @@ const Form = () => {
 
 
   try {
-    const response = await axios.post('http://localhost:8001/users');
+    const response = await axios.post(
+        'http://localhost:8001/users',
+        userinfo
+    );
     console.log(response);
 
 if(response){
