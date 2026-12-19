@@ -10,17 +10,6 @@ app.use(cors())
 app.use(express.json())
 
 
-
-app.get('/users', middleware1, (req, res) => {
-   console.log("okkk!")
-    res.status(200).json({
-        message : "Done",
-    })
-
-})
-
-
-
 const connect = async()=>{
     await UsersData()
 }
@@ -43,6 +32,26 @@ app.post('/users', async (req, res) => {
     });
   }
 });
+
+
+
+app.get('/users', middleware1, async(req, res) => {
+  try{
+
+     const newUser = await Users.find({})
+   
+    res.status(200).json({
+        message : "Done",
+        data : newUser
+    })
+
+  }catch (error) {
+    res.status(500).json({
+      message: "Error getting user",
+      error: error.message
+    });
+  }
+})
 
 
 

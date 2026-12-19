@@ -1,5 +1,6 @@
 import React from 'react'
 import { useNavigate } from "react-router-dom";
+import axios from 'axios';
 
 const Form = () => {
     const nav = useNavigate()
@@ -14,19 +15,10 @@ const Form = () => {
 
 
   try {
-    const response = await fetch('http://localhost:8001/users', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(userinfo)
-    });
+    const response = await axios.post('http://localhost:8001/users');
+    console.log(response);
 
-    const result = await response.json();
-
-    console.log(result);
-
-if(result){
+if(response){
  console.log("okk")
  nav('/display')
 }else{
