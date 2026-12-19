@@ -12,8 +12,12 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "bootstrap": "^5.3.9",
+    "dom": "^0.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "reat": "^0.0.1-security",
+    "router": "^2.3.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

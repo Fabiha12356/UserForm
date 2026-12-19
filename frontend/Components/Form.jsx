@@ -1,6 +1,8 @@
 import React from 'react'
+import { useNavigate } from "react-router-dom";
 
 const Form = () => {
+    const nav = useNavigate()
 
 
     const fromSubmit = async(e)=>{
@@ -23,6 +25,14 @@ const Form = () => {
     const result = await response.json();
 
     console.log(result);
+
+if(result){
+ console.log("okk")
+ nav('/display')
+}else{
+    console.log("error")
+}
+
 
   } catch (error) {
     console.log("Error:", error);
