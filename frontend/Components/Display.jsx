@@ -21,6 +21,89 @@ async function GetUsers(params) {
 }
 GetUsers()
  },[])
+
+const editBtn = async(item)=>{
+    console.log("editBtn");
+    console.log(item);
+      //sweets alerts :-
+  const { value: formValues } = await Swal.fire({
+  title: "Multiple inputs",
+  html: `
+    <input id="swal-input1" class="swal2-input" placeholder="Name" value="${item.name}">
+    <input id="swal-input2" class="swal2-input" placeholder="Course" value="${item.course}">
+    <input id="swal-input3" class="swal2-input" placeholder="Age" value="${item.age}">
+    <input id="swal-input4" class="swal2-input" placeholder="Email" value="${item.email}">
+  `,
+  focusConfirm: false,
+    preConfirm: () => {
+    return [document.getElementById("swal-input1").value,
+       document.getElementById("swal-input2").value,
+       document.getElementById("swal-input3").value,
+       document.getElementById("swal-input4").value
+    ];
+  }
+}
+);
+console.log(formValues);
+const updateDta ={
+   name: formValues[0],
+ course: formValues[1],
+  age: formValues[2],
+  email: formValues[3],
+}
+console.log(updateDta)
+
+if(!formValues){
+return;
+}
+
+
+if(updateDta){
+    try{
+    const response = await axios.put(
+      `http://localhost:8001/users/${item._id}`,
+      updateDta
+    );
+    console.log(response.data)
+    if(response.data){
+        window.location.reload()
+    }
+
+}catch(error){
+    console.log(error)
+}
+}else{
+    console.log("update error")
+    return;
+}
+
+
+
+
+
+
+}
+
+
+const deleteBtn =async (item)=>{
+    console.log("delte")
+    console.log(item)
+
+try{
+const response = await axios.delete(
+     `http://localhost:8001/users/${item._id}`
+)
+console.log(response)
+if(response){
+    window.location.reload()
+}
+
+}catch(error){
+    console.log(error)
+}
+
+}
+
   return (
     
 
@@ -59,11 +142,11 @@ GetUsers()
 
           <div className="flex gap-3 mt-6">
 
-            <button className="flex-1 bg-blue-600 text-white py-2.5 rounded-lg font-medium hover:bg-blue-700 transition">
+            <button onClick={() => editBtn(item)} className="flex-1 bg-blue-600 text-white py-2.5 rounded-lg font-medium hover:bg-blue-700 transition">
               Edit
             </button>
 
-            <button className="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 rounded-lg transition">
+            <button onClick={()=> deleteBtn(item)} className="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 rounded-lg transition">
               Delete
             </button>
 

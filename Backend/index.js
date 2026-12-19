@@ -54,6 +54,50 @@ app.get('/users', middleware1, async(req, res) => {
 })
 
 
+app.put('/users/:id', middleware1, async(req, res) => {
+  try{
+
+     const Updateuser = await Users.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        {new : true}
+     )
+   
+    res.status(200).json({
+        message : "Done",
+        data : Updateuser
+    })
+
+  }catch (error) {
+    res.status(500).json({
+      message: "Error getting user",
+      error: error.message
+    });
+  }
+})
+
+
+app.delete('/users/:id', middleware1, async(req, res) => {
+  try{
+
+     const Deleteuser = await Users.findByIdAndDelete(
+        req.params.id,
+     )
+   
+    res.status(200).json({
+        message : "Delete successfully",
+        data : Deleteuser
+    })
+
+  }catch (error) {
+    res.status(500).json({
+      message: "Error getting user",
+      error: error.message
+    });
+  }
+})
+
+
 
 app.listen(port, () => {
     console.log(`Server running on ${port}`)
